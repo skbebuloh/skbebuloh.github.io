@@ -33,18 +33,6 @@
   });
   susun();
 
-  // Carian Portal Guru
-  const cari = document.getElementById('cari');
-  if (cari) cari.oninput = () => {
-    const q = cari.value.trim().toLowerCase(); let n = 0;
-    semua('.kumpulan').forEach(k => {
-      const padan = k.querySelector('h2').textContent.toLowerCase().includes(q); let ada = 0;
-      semua('.par a', k).forEach(a => { a.hidden = !(padan || a.textContent.toLowerCase().includes(q)); if (!a.hidden) ada++; });
-      k.hidden = !ada; n += ada;
-    });
-    document.getElementById('tiada-pautan').hidden = n > 0;
-  };
-
   // Corak buluh
   const bam = document.getElementById('bam');
   const daun = (x, y, a, l) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0Q${l * .4} ${-l * .15} ${l} 0Q${l * .4} ${l * .12} 0 0Z" fill="currentColor"/>`;
