@@ -106,3 +106,13 @@ nav .l[aria-current]{border-color:var(--y)}
 @media(max-width:620px){.semua,.orang,.orang.besar{grid-template-columns:repeat(2,minmax(0,1fr))}.semua{gap:28px 16px}.semua a:first-child h3{font-size:17px}.bulan,.logo{grid-template-columns:minmax(0,1fr)}.logo>img{max-width:180px}.jad,.jad tbody,.jad tr,.jad td{display:block}.jad thead{display:none}.jad tr{padding:12px 0;border-bottom:1px solid var(--line)}.jad td{border:0;padding:0}footer .in{grid-template-columns:1fr!important}}
 @media print{nav,.bar,.tapis,footer,.pan>svg{display:none}.pan{background:none;color:#000;padding:0}}
 
+
+/* Gambar depan: nisbah tetap supaya semua barisan guru kelihatan pada mana-mana lebar skrin */
+.ph{height:auto;aspect-ratio:3.2}.ph img{transform-origin:50% 55%;animation:kb2 22s infinite alternate ease-in-out}@keyframes kb2{to{transform:scale(1.035)}}
+@media(max-width:620px){.ph{aspect-ratio:1.85}.ph img{object-position:50% 50%;animation:none}}
+
+/* Corak anyaman buluh pada latar putih: jelas di tepi, pudar di tengah */
+main{position:relative}main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(gambar/anyaman.svg) 50% 0/102px;opacity:.2;-webkit-mask:linear-gradient(90deg,#000,#0003 24% 76%,#000);mask:linear-gradient(90deg,#000,#0003 24% 76%,#000)}
+.ab{position:relative;isolation:isolate}.ab::before{content:"";position:absolute;inset:0;z-index:-1;background:url(gambar/anyaman.svg) 50% 0/102px;opacity:.1}
+@media print{main::before,.ab::before{display:none}}
+@media(max-width:1000px){main::before{opacity:.075;-webkit-mask:none;mask:none;background-size:80px}}
